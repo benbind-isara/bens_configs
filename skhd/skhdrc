@@ -1,0 +1,52 @@
+rshift + cmd - r: skhd --reload
+
+# Map Alt + i j k l to arrow keys
+alt - i : skhd -k "up"
+alt - j : skhd -k "left"
+alt - k : skhd -k "down"
+alt - l : skhd -k "right"
+
+# Map Alt + Shift + i j k l to select arrow keys
+alt + shift - i : skhd -k "shift - up"
+alt + shift - j : skhd -k "shift - left"
+alt + shift - k : skhd -k "shift - down"
+alt + shift - l : skhd -k "shift - right"
+
+# Map Alt + u o to home end keys
+alt - u : skhd -k "ctrl - a"
+alt - o : skhd -k "ctrl - e"
+
+# # Map Alt + Shift + u o to select to home, select to end keys
+alt + shift - u : skhd -k "ctrl + shift - a"
+alt + shift - o : skhd -k "ctrl + shift - e"
+
+# Map Alt + Cmd + i j to skip words left and right
+alt + ctrl - j : skhd -k "alt - left"
+alt + ctrl - l : skhd -k "alt - right"
+
+# Map Alt + ctrl + Shift + i j to skip and select words left and right
+alt + ctrl + shift - j : skhd -k "alt + shift - left"
+alt + ctrl + shift - l : skhd -k "alt + shift - right"
+
+# Map Cmd + tab to ctrl + tab
+cmd - tab : skhd -k "ctrl - tab"
+cmd + shift - tab : skhd -k "ctrl + shift - tab"
+
+# Map alt + p to backspace, alt+ shift + p to delete
+alt - p : skhd -k "backspace"
+alt + shift - p : skhd -k "delete"
+
+# Launch applications
+ctrl - b : open -n -a 'Brave Browser'
+
+ctrl - m : open -n -a 'Messages'
+
+
+
+# Map Cmd + alt + i, k to ctrl + tab
+cmd + alt - i : skhd -k "ctrl + shift - tab"
+cmd + alt - k : skhd -k "ctrl - tab"
+
+# shift alt cmd w, s, to page up, page down
+alt + cmd + shift - s : skhd -k "pagedown"
+alt + cmd + shift - w : skhd -k "pageup"

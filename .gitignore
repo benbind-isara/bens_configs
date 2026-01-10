@@ -1,0 +1,27 @@
+/sketchybar/helper/helper
+/sketchybar/helper/*.o
+/sketchybar/helper/*.obj
+/sketchybar/helper/*.out
+/sketchybar/helper/*.dSYM
+
+# temp/runtime
+/sketchybar/.DS_Store
+/sketchybar/*.log
+/sketchybar/tmp/
+/sketchybar/.cache/
+/sketchybar/.state/
+/sketchybar/.lock
+/sketchybar/lock
+
+# sketchybar runtime logs/state
+/sketchybar/tmp_sketchybar*
+/sketchybar/tmp/
+/sketchybar/._*
+/sketchybar/helper/.deps/
+
+# vscode
+/.vscode/
+
+# macOS
+.DS_Store
+
