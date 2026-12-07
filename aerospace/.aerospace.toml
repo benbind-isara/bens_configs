@@ -50,16 +50,13 @@ key-mapping.preset = 'qwerty'
 #                 In this example, 24 is a default value when there is no match.
 #                 Monitor pattern is the same as for 'workspace-to-monitor-force-assignment'.
 #                 See: https://nikitabobko.github.io/AeroSpace/guide#assign-workspaces-to-monitors
-[workspace-to-monitor-force-assignment]
-9 = 'secondary'
-
 [gaps]
 inner.horizontal = 5
 inner.vertical = 5
 outer.bottom = 0
 outer.left = 0
 outer.right = 0
-outer.top = 40
+outer.top = [{ monitor."Built-in Retina Display" = 8 }, { monitor."V277U" = 47 }, { monitor."ASUS VG279Q1A" = 47 }, 47]
 
 # 'main' binding mode declaration
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
@@ -102,6 +99,8 @@ ctrl-shift-k = 'move down'
 ctrl-shift-l = 'move right'
 ctrl-shift-o = 'join-with right'
 ctrl-shift-u = 'join-with left'
+ctrl-shift-i = 'join-with up'
+ctrl-shift-n = 'join-with down'
 
 # See: https://nikitabobko.github.ioÚ/AeroSpace/commands#resize
 ctrl-shift-equal = 'resize smart +50'
@@ -146,6 +145,10 @@ if.app-id = 'dev.warp.Warp-Stable'
 run = 'move-node-to-workspace 10'
 
 [[on-window-detected]]
+if.app-id = 'com.megacrit.SlayTheSpire2'
+run = 'move-node-to-workspace 10'
+
+[[on-window-detected]]
 if.app-id = 'com.microsoft.VSCode'
 run = 'move-node-to-workspace 9'
 
@@ -158,7 +161,24 @@ run = 'move-node-to-workspace 7'
 if.app-id = 'com.tinyspeck.slackmacgap'
 run = 'move-node-to-workspace 6'
 
+# Helium windows can arrive floating, then get stranded in the hidden-workspace corner.
+[[on-window-detected]]
+if.app-id = 'net.imput.helium'
+run = 'layout tiling'
 
+
+
+# Windows Steam: WineAeroSpace exposes its custom frame to Accessibility.
+[[on-window-detected]]
+if.app-name-regex-substring = '^wine$'
+if.window-title-regex-substring = '^Steam$'
+run = 'layout tiling'
+
+# Abyssus keeps its own window size; tiling can push it offscreen.
+[[on-window-detected]]
+if.app-name-regex-substring = '^wine$'
+if.window-title-regex-substring = '^Abyssus\s*$'
+run = 'layout floating'
 
 # 'service' binding mode declaration.
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes

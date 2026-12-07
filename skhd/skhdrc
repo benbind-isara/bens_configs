@@ -1,24 +1,27 @@
 rshift + cmd - r: skhd --reload
 
+# Search Obsidian notes and copy the selected absolute path
+cmd + shift - space : /opt/homebrew/bin/hs -c 'require("obsidian-path-chooser").show()'
+
 # Map Alt + i j k l to arrow keys
 alt - i : skhd -k "up"
 alt - j : skhd -k "left"
 alt - k : skhd -k "down"
 alt - l : skhd -k "right"
 
-# Map Alt + Shift + i j k l to select arrow keys
+# Map Alt + Shift + i j k l to select arrow keys (i,k); j,l -> cmd+alt+arrow
 alt + shift - i : skhd -k "shift - up"
-alt + shift - j : skhd -k "shift - left"
+alt + shift - j : skhd -k "cmd + alt - left"
 alt + shift - k : skhd -k "shift - down"
-alt + shift - l : skhd -k "shift - right"
+alt + shift - l : skhd -k "cmd + alt - right"
 
 # Map Alt + u o to home end keys
-alt - u : skhd -k "ctrl - a"
-alt - o : skhd -k "ctrl - e"
+alt - u : skhd -k "cmd - left"
+alt - o : skhd -k "cmd - right"
 
 # # Map Alt + Shift + u o to select to home, select to end keys
-alt + shift - u : skhd -k "ctrl + shift - a"
-alt + shift - o : skhd -k "ctrl + shift - e"
+alt + shift - u : skhd -k "cmd + shift - left"
+alt + shift - o : skhd -k "cmd + shift - right"
 
 # Map Alt + Cmd + i j to skip words left and right
 alt + ctrl - j : skhd -k "alt - left"
@@ -40,7 +43,6 @@ alt + shift - p : skhd -k "delete"
 ctrl - b : open -n -a 'Brave Browser'
 
 ctrl - m : open -n -a 'Messages'
-
 
 
 # Map Cmd + alt + i, k to ctrl + tab
